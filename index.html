@@ -245,6 +245,145 @@ font-weight:bold;
             transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
         }
 
+/* ARTWORK PORTFOLIO — NIMBU STUDIO */
+
+#art .art-intro {
+    color: var(--text-dim);
+    max-width: 650px;
+    margin-top: -1.5rem;
+    margin-bottom: 3rem;
+    font-size: 1rem;
+}
+
+#art .artwork-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+#art .artwork-card {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+#art .artwork-card:hover {
+    border-color: rgba(255,255,255,0.22);
+    transform: translateY(-3px);
+}
+
+#art .artwork-card:nth-child(even) {
+    grid-template-columns: 0.8fr 1.2fr;
+}
+
+#art .artwork-card:nth-child(even) .artwork-media {
+    order: 2;
+}
+
+#art .artwork-media {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    padding: 0;
+    background: #101112;
+    cursor: zoom-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#art .artwork-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 620px;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+#art .artwork-media:hover img {
+    transform: scale(1.025);
+}
+
+#art .artwork-info {
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+#art .artwork-number {
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+#art .artwork-info h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    letter-spacing: -1px;
+    margin-bottom: 0.6rem;
+    color: var(--text-main);
+}
+
+#art .artwork-meta {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+#art .artwork-description {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+#art .artwork-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#art .artwork-tools span {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-dim);
+    font-size: 0.72rem;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    #art .artwork-card,
+    #art .artwork-card:nth-child(even) {
+        grid-template-columns: 1fr;
+    }
+
+    #art .artwork-card:nth-child(even) .artwork-media {
+        order: 0;
+    }
+
+    #art .artwork-info {
+        padding: 1.5rem;
+    }
+
+    #art .artwork-media img {
+        max-height: 500px;
+    }
+
+    #art .artwork-list {
+        gap: 1.5rem;
+    }
+}
+
         .gallery-item:hover img {
             transform: scale(1.08);
         }
@@ -445,17 +584,228 @@ font-weight:bold;
     </section>
     
     <!-- Artworks -->
-    <section id="art">
-        <h2>Artworks</h2>
-        <div class="gallery-grid">
-            <div class="gallery-item" onclick="openLightbox(this)"><img src="artwork1.webp" alt="Art 1"></div>
-            <div class="gallery-item" onclick="openLightbox(this)"><img src="artwork2.webp" alt="Art 2"></div>
-            <div class="gallery-item" onclick="openLightbox(this)"><img src="artwork3.webp" alt="Art 3"></div>
-            <div class="gallery-item" onclick="openLightbox(this)"><img src="artwork4.webp" alt="Art 4"></div>
-            <div class="gallery-item" onclick="openLightbox(this)"><img src="artwork5.webp" alt="Art 5"></div>
-            <div class="gallery-item" onclick="openLightbox(this)"><img src="artwork6.webp" alt="Art 6"></div>
-        </div>
-    </section>
+    
+<!-- Artworks -->
+<section id="art">
+    <h2>Selected Works</h2>
+
+    <p class="art-intro">
+        A selection of illustrations and visual experiments
+        exploring character, atmosphere, composition and
+        cinematic storytelling.
+    </p>
+
+    <div class="artwork-list">
+
+        <!-- Artwork 01 -->
+        <article class="artwork-card">
+
+            <button class="artwork-media"
+                onclick="openLightbox(this)"
+                aria-label="Expand artwork 1">
+
+                <img src="artwork1.webp"
+                     alt="Artwork 1">
+            </button>
+
+            <div class="artwork-info">
+
+                <div class="artwork-number">01 / SELECTED WORKS</div>
+
+                <h3>Artwork Title</h3>
+
+                <div class="artwork-meta">
+                    Illustration · 2026
+                </div>
+
+                <p class="artwork-description">
+                    Write a short description of this artwork.
+                    Explain the concept, visual direction or
+                    inspiration behind the piece.
+                </p>
+
+                <div class="artwork-tools">
+                    <span>Digital Painting</span>
+                    <span>Character Art</span>
+                </div>
+
+            </div>
+        </article>
+
+
+        <!-- Artwork 02 -->
+        <article class="artwork-card">
+
+            <button class="artwork-media"
+                onclick="openLightbox(this)"
+                aria-label="Expand artwork 2">
+
+                <img src="artwork2.webp"
+                     alt="Artwork 2">
+            </button>
+
+            <div class="artwork-info">
+
+                <div class="artwork-number">02 / SELECTED WORKS</div>
+
+                <h3>Artwork Title</h3>
+
+                <div class="artwork-meta">
+                    Digital Art · 2026
+                </div>
+
+                <p class="artwork-description">
+                    Add a brief description of the creative
+                    process or the ideas explored in this work.
+                </p>
+
+                <div class="artwork-tools">
+                    <span>Digital Painting</span>
+                    <span>Lighting Study</span>
+                </div>
+
+            </div>
+        </article>
+
+
+        <!-- Artwork 03 -->
+        <article class="artwork-card">
+
+            <button class="artwork-media"
+                onclick="openLightbox(this)"
+                aria-label="Expand artwork 3">
+
+                <img src="artwork3.webp"
+                     alt="Artwork 3">
+            </button>
+
+            <div class="artwork-info">
+
+                <div class="artwork-number">03 / SELECTED WORKS</div>
+
+                <h3>Artwork Title</h3>
+
+                <div class="artwork-meta">
+                    Illustration · 2025
+                </div>
+
+                <p class="artwork-description">
+                    Add a short description of this piece.
+                </p>
+
+                <div class="artwork-tools">
+                    <span>Illustration</span>
+                    <span>Composition</span>
+                </div>
+
+            </div>
+        </article>
+
+
+        <!-- Artwork 04 -->
+        <article class="artwork-card">
+
+            <button class="artwork-media"
+                onclick="openLightbox(this)"
+                aria-label="Expand artwork 4">
+
+                <img src="artwork4.webp"
+                     alt="Artwork 4">
+            </button>
+
+            <div class="artwork-info">
+
+                <div class="artwork-number">04 / SELECTED WORKS</div>
+
+                <h3>Artwork Title</h3>
+
+                <div class="artwork-meta">
+                    Digital Art · 2025
+                </div>
+
+                <p class="artwork-description">
+                    Add a short description of this piece.
+                </p>
+
+                <div class="artwork-tools">
+                    <span>Digital Painting</span>
+                    <span>Visual Development</span>
+                </div>
+
+            </div>
+        </article>
+
+
+        <!-- Artwork 05 -->
+        <article class="artwork-card">
+
+            <button class="artwork-media"
+                onclick="openLightbox(this)"
+                aria-label="Expand artwork 5">
+
+                <img src="artwork5.webp"
+                     alt="Artwork 5">
+            </button>
+
+            <div class="artwork-info">
+
+                <div class="artwork-number">05 / SELECTED WORKS</div>
+
+                <h3>Artwork Title</h3>
+
+                <div class="artwork-meta">
+                    Illustration · 2025
+                </div>
+
+                <p class="artwork-description">
+                    Add a short description of this piece.
+                </p>
+
+                <div class="artwork-tools">
+                    <span>Character Art</span>
+                    <span>Digital Painting</span>
+                </div>
+
+            </div>
+        </article>
+
+
+        <!-- Artwork 06 -->
+        <article class="artwork-card">
+
+            <button class="artwork-media"
+                onclick="openLightbox(this)"
+                aria-label="Expand artwork 6">
+
+                <img src="artwork6.webp"
+                     alt="Artwork 6">
+            </button>
+
+            <div class="artwork-info">
+
+                <div class="artwork-number">06 / SELECTED WORKS</div>
+
+                <h3>Artwork Title</h3>
+
+                <div class="artwork-meta">
+                    Digital Art · 2025
+                </div>
+
+                <p class="artwork-description">
+                    Add a short description of this piece.
+                </p>
+
+                <div class="artwork-tools">
+                    <span>Illustration</span>
+                    <span>Experimentation</span>
+                </div>
+
+            </div>
+        </article>
+
+    </div>
+</section>
+
     
     <!--client work-->
     <section id="commissions">
