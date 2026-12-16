@@ -496,6 +496,85 @@ font-weight:bold;
     }
 }
 
+/* VIDEO PROJECT SHOWCASE */
+
+#projects .video-projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+#projects .video-project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.25s ease,
+                border-color 0.25s ease;
+}
+
+#projects .video-project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.2);
+}
+
+/* Video player */
+
+#projects .video-project-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+#projects .video-project-player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Project information */
+
+#projects .video-project-info {
+    padding: 1.3rem 1.4rem 1.5rem;
+}
+
+#projects .video-project-info h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+}
+
+#projects .video-project-meta {
+    color: var(--text-dim);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.9rem;
+}
+
+#projects .video-project-description {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    #projects .video-projects {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    #projects .video-project-info {
+        padding: 1.1rem;
+    }
+}
+
 @media (max-width: 380px) {
     #commissions .showcase-grid,
     #character .showcase-grid {
